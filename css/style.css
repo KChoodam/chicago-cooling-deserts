@@ -1,0 +1,184 @@
+/* ---------- base ---------- */
+
+:root {
+  --bg: #fcfcfc;
+  --text: #1f1f1f;
+  --muted: #666666;
+  --line: #e2e2e2;
+  --accent: #54278f;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); }
+code { font-size: 0.9em; }
+.muted { color: var(--muted); }
+
+/* TODO notes and citation gaps, so they're easy to spot before publishing */
+.todo {
+  background: #fff4cc;
+  border-left: 3px solid #e0b100;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.9rem;
+}
+span.todo { padding: 0 0.3rem; border-left: none; }
+
+/* ---------- navigation ---------- */
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.site-nav .brand { font-weight: 700; color: var(--text); text-decoration: none; margin-right: auto; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text); }
+.site-nav a[aria-current="page"] { border-bottom: 2px solid var(--accent); }
+
+/* ---------- article pages ---------- */
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 0.5rem 0; }
+h2 { font-size: 1.4rem; margin-top: 2.5rem; }
+.dek { font-size: 1.15rem; color: var(--muted); margin-top: 0; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- references ---------- */
+
+.references p {
+  padding-left: 2em;
+  text-indent: -2em;   /* hanging indent, Chicago style */
+  margin: 0 0 1rem;
+}
+
+/* ---------- map page ---------- */
+
+.map-wrap {
+  position: relative;
+  height: 75vh;
+  min-height: 460px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+#map { position: absolute; inset: 0; }
+.map-error { padding: 2rem; }
+
+.panel, .legend {
+  position: absolute;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.panel { top: 10px; left: 10px; max-width: 270px; max-height: calc(100% - 20px); overflow: auto; }
+.panel summary { cursor: pointer; font-weight: 700; padding: 0.5rem 0.75rem; }
+.panel form, .panel .toggle { display: block; padding: 0 0.75rem 0.5rem; }
+.panel label { display: block; margin: 0.15rem 0; cursor: pointer; }
+.picker-group {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.panel .toggle { border-top: 1px solid var(--line); padding-top: 0.5rem; }
+
+.legend { bottom: 30px; right: 10px; padding: 0.6rem 0.75rem; max-width: 240px; }
+.legend-title { font-weight: 700; margin-bottom: 0.35rem; }
+.legend-row { display: flex; align-items: center; gap: 0.5rem; }
+.swatch { width: 16px; height: 12px; border: 1px solid rgba(0, 0, 0, 0.15); flex: none; }
+.legend-note { margin-top: 0.4rem; font-size: 0.75rem; color: var(--muted); }
+
+/* bivariate legend: y labels | 3x3 grid, then x labels underneath */
+.bivar { display: grid; grid-template-columns: auto auto; gap: 4px; }
+.bivar-y { display: grid; grid-template-rows: repeat(3, 32px); align-items: center; text-align: right; font-size: 0.75rem; }
+.bivar-grid { display: grid; grid-template-columns: repeat(3, 32px); grid-template-rows: repeat(3, 32px); }
+.bivar-cell { display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #222; }
+.bivar-cell.dark { color: #fff; }
+.bivar-x { display: grid; grid-template-columns: repeat(3, 32px); text-align: center; font-size: 0.75rem; }
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.popup-table { border-collapse: collapse; margin-top: 0.3rem; font-size: 0.8rem; }
+.popup-table td { padding: 1px 0; }
+.popup-table td:last-child { text-align: right; padding-left: 1rem; }
+
+.explainer {
+  max-width: 720px;
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem;
+}
+.explainer h2 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.explainer p { margin: 0; color: var(--muted); }
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.8rem; }
+  .legend { bottom: 10px; right: 10px; }
+}
+
+/* ---------- SEM table (report page) ---------- */
+
+.sem-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.sem-table caption { text-align: left; font-weight: 700; margin-bottom: 0.5rem; }
+.sem-table th, .sem-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.sem-table th { border-bottom: 2px solid var(--text); }
+.sem-table .level { font-weight: 600; }
+.sem-table .not-in-index td { color: var(--muted); }
+.table-note { font-size: 0.85rem; color: var(--muted); }
+
+@media (max-width: 700px) {
+  .sem-table { display: block; overflow-x: auto; }
+}

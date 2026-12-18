@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map &amp; Discussion · Climate Deserts</title>
+
+  <!-- MapLibre GL JS, version pinned so updates can't break the site -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="index.html">Climate Deserts</a>
+    <a href="index.html">Report</a>
+    <a href="map.html" aria-current="page">Map &amp; Discussion</a>
+    <a href="references.html">References</a>
+  </nav>
+
+  <div class="map-wrap">
+    <div id="map" role="region" aria-label="Map of Chicago census tracts"></div>
+
+    <details class="panel" id="layer-panel" open>
+      <summary>Map layers</summary>
+      <form id="layer-picker"></form>
+      <label class="toggle"><input type="checkbox" id="toggle-cooling" checked> Show cooling centers</label>
+    </details>
+
+    <div id="legend" class="legend" aria-live="polite"></div>
+    <div id="tooltip" class="tooltip" hidden></div>
+  </div>
+
+  <div class="explainer" aria-live="polite">
+    <h2 id="explainer-title"></h2>
+    <p id="explainer-text"></p>
+  </div>
+
+  <main class="page">
+    <h1>Discussion</h1>
+
+    <section id="findings">
+      <h2>Key findings</h2>
+      Generally speaking, a lot of vulnerable populations are clustered Southwest and West of downtown, 
+      and low vulnerability Northside of downtown and far south of the city boundary. 
+      It's extremely interesting that the chronic illness index is highly clustered, with downtown and Northside being extremely low, 
+      whereas the Southside and West end of the city are significantly higher. Tree canopy is very low near downtown and higher outside of it. 
+      Overall, I think this was relatively consistent with what I expected, given the course of discussion and videos during the class about 1995 Heatwave, 
+      and that the Southside was disproportionally affected. Due to my unfamiliarity, I actually found an interesting association with the West side, that being quite high in vulnerability.
+    </section>
+
+
+    <section id="limitations">
+      <h2>Limitations</h2>
+      Another "high vulnerability" based on this methodology I found interesting is places like the North side of the Loop. 
+      This is one of the limitations of the approach, being that the A/C in households is not included, 
+      but the classification calls it high vulnerability anyway due to extremely high no vehicle percentage and relatively high elderly living alone. 
+      I'd imagine that the vulnerability would be different if A/C household data existed. CDC's PLACES are also model estimates, not direct census. 
+    </section>
+
+    <section id="future-works">
+      <h2>Future Works</h2>
+      Future research I want to explore is to not assume heat as ideal constant but rather look at historical days (like that in 2023) 
+      and look at future climate estimates under the same current vulnerability index. 
+    </section>
+    <section id="takeaways">
+      <h2>Key takeaways</h2>
+      The heat vulnerability remains a multi-faceted issue that requires deep analysis not with the data itself but also with how data is gathered. 
+      Rather than fully relying on national-level model data, surveys could be conducted to have a better understanding of the city's dynamics. 
+      Chicago happened to be one of the more well-documented places with relatively well-suited infrastructure, but the issue remains as climate continues to warm. 
+    </section>
+  </main>
+
+  <footer>GGIS 439 Health Geography final project · <a href="references.html">References</a></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

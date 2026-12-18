@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Climate Deserts: Heat vulnerability and Access in Chicago </title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="index.html">Climate Deserts</a>
+    <a href="index.html" aria-current="page">Report</a>
+    <a href="map.html">Map &amp; Discussion</a>
+    <a href="references.html">References</a>
+  </nav>
+
+  <main class="page">
+    <h1>Climate Deserts: Heat vulnerability and Access in Chicago </h1>
+
+    Ken Choodam - GGIS439 - December 17, 2026
+
+    <section id="introduction">
+      <h2>Introduction</h2>
+      In August of 2023, the heatwave had swept through much of the Midwest, which also included University of Illinois Urbana-Champaign and Chicago, 
+      with heat index reaching up to 120F recorded in Chicago O'hare airport (NOAA 2023). 
+      I remembered this heatwave very distinctly because it was the first week of my university year, and that my dorm did not have air conditioning. 
+      Even though I am relatively more heat tolerant than many of my peers from my long exposure to heat in my hometown in Thailand, much of the buildings today are equipped with A/C there. 
+      While this lived experience is not the same as people in Chicago, it was what got me interested in diving more into this particular topic aside from my Atmospheric Science degree.<br><br>
+      
+      Heatwaves in Chicago like the classic 1995 and the more recent 2023 are becoming more common as the globe's temperature deviates from the recorded pre-industrial mean significantly at rapid pace. 
+      In these examples, even when the temperature readings are relatively the same throughout the city, some neighborhoods are disproportionally affected by it. 
+      Utilizing the Socio-Ecological model methodology learned in the class, a more comprehensive perspective on current situation of heat vulnerability can be understood at different layers/levels 
+      (Eriksson et al, 2025). The goal for this web service is to show different factors and how they interact with each other qualitatively and quantitatively, 
+      as well as a resource for city planners to understand different perspective of heat stresses on human not from just temperature and humidity reading itself. 
+      They are meant as an introductory exploratory spatial service to better understand which neighborhood may be more affected by heat stresses, 
+      just like how Osiecki (2013) explored cancer rates and poverty. 
+    </section>
+
+    <section id="design">
+      <h2>Methodology</h2>
+      the Socio-Ecological Model framework will be used for this analysis. They can be classified as below:
+
+      <table class="sem-table">
+        <caption>Indicators by Socio-Ecological Model level (Chicago census tracts)</caption>
+        <thead>
+          <tr><th>SEM level</th><th>Indicator</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="level">Individual</td>
+            <td>Chronic illness: coronary heart disease, COPD, diabetes (combined rank)</td>
+            <td>CDC PLACES, 2024 release</td>
+          </tr>
+          <tr>
+            <td class="level" rowspan="2">Interpersonal</td>
+            <td>% of households that are a person 65+ living alone</td>
+            <td>ACS 2020–2024 (B11010, B08201)</td>
+          </tr>
+          <tr>
+            <td>% limited-English-speaking households</td>
+            <td>ACS 2020–2024 (C16002)</td>
+          </tr>
+          <tr>
+            <td class="level" rowspan="2">Community</td>
+            <td>% households with no vehicle</td>
+            <td>ACS 2020–2024 (B08201)</td>
+          </tr>
+          <tr>
+            <td>Mean tree canopy cover</td>
+            <td>NLCD Tree Canopy Cover 2024</td>
+          </tr>
+          <tr>
+            <td class="level">Policy</td>
+            <td>Walking distance to the nearest cooling center</td>
+            <td>City of Chicago Cooling Centers; OpenStreetMap streets</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">The vulnerability index is the average of the five Individual, Interpersonal and Community percentile ranks (0–1).</p>
+      
+      Unlike many of the heat stress analysis, the heat will be held constant and act more as an ideal case to see how everything else interact with each other. 
+      The analysis also assumes that every facilities will be open, so it is a "best case scenario" or "most conservative estimates". 
+      Instead of using heat, a 0.5-mi walk to cooling center will be used instead. This analysis methodology is used in many studies previously like in Adams et al. (2023) which looks at
+      the optimal placement of cooling centers at 0.5-mi radius.<br><br><br>
+    </section>
+
+  <footer>GGIS 439 Health Geography final project · <a href="references.html">References</a></footer>
+
+</body>
+</html>
